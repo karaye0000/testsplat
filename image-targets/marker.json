@@ -1,0 +1,24 @@
+{
+  "imagePath": "image-targets/marker_luminance.jpg",
+  "resources": {
+    "originalImage": "marker_original.jpg",
+    "croppedImage": "marker_cropped.jpg",
+    "thumbnailImage": "marker_thumbnail.jpg",
+    "luminanceImage": "marker_luminance.jpg"
+  },
+  "name": "marker",
+  "type": "PLANAR",
+  "properties": {
+    "top": 210,
+    "left": 0,
+    "width": 1000,
+    "height": 1333,
+    "isRotated": false,
+    "originalWidth": 1000,
+    "originalHeight": 1754
+  },
+  "loadAutomatically": true,
+  "created": 1796856884310,
+  "updated": 1796856884310,
+  "metadata": null
+}
