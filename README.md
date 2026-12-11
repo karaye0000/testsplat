@@ -9,7 +9,7 @@
 两个模式都加载 `point_cloud_last_15.spz`（约 9.8 MB、58 万点）。
 
 - **单 Marker**：在预览链接后加 `?markers=single`，只用 `marker.jpg`。
-- **双 Marker**：直接使用预览链接。把 `marker.jpg` 和 [marker2.jpg](./image-targets/marker2_original.jpg) 固定在现场，保持两张图同时入画，直到状态栏显示正在使用某个 Marker 校正。然后逐渐移开第一张图，观察第二张图接力时模型是否仍对齐桌角。移动图卡后请刷新并重新标定。
+- **双 Marker**：直接使用预览链接。把 `marker.jpg` 和 [marker2.jpg](./image-targets/marker2_original.jpg) 固定在现场，按英文提示先扫描 `marker.jpg`，再保持相机会话开启，走到第二张图并扫描 `marker2.jpg`。两张图可以分开摆放。标定后观察出现 `Aligning with marker2.jpg` 时模型是否仍对齐桌角。移动图卡后请刷新并重新标定。
 
 如果链接已有查询参数，用 `&markers=single`。
 

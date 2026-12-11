@@ -7,10 +7,8 @@ type MarkerPose = {
   rotation: ecs.math.QuatSource
   scale: number
 }
-type Observation = {pose: Pose; time: number}
 
 const secondaryMarker = 'marker2'
-const calibrationWindowMs = 180
 const smoothingTimeMs = 120
 
 // Express the primary marker pose in the secondary marker's coordinate system.
@@ -35,7 +33,7 @@ ecs.registerComponent({
   schemaDefaults: {imageTargetName: 'marker'},
   stateMachine: ({world, eid, schemaAttribute}) => {
     const useSecondary = new URLSearchParams(location.search).get('markers') !== 'single'
-    const observations = new Map<string, Observation>()
+    const observations = new Map<string, Pose>()
     const status = document.getElementById('marker-status')
     const updateStatus = (message: string) => {
       if (status && status.textContent !== message) {
@@ -44,6 +42,7 @@ ecs.registerComponent({
     }
 
     let trackingNormal = false
+    let primaryCalibrationPose: Pose | undefined
     let secondaryOffset: Pose | undefined
     let activeMarker: string | undefined
     let target: Pose | undefined
@@ -55,27 +54,24 @@ ecs.registerComponent({
       const primary = observations.get(primaryMarker)
       const secondary = observations.get(secondaryMarker)
 
-      if (useSecondary && !secondaryOffset && primary && secondary &&
-          Math.abs(primary.time - secondary.time) <= calibrationWindowMs) {
-        secondaryOffset = relativePose(secondary.pose, primary.pose)
-      }
-
       if (!activeMarker || !observations.has(activeMarker)) {
         activeMarker = primary ? primaryMarker : secondaryOffset && secondary ? secondaryMarker : undefined
       }
 
       if (activeMarker === primaryMarker && primary) {
-        target = primary.pose
+        target = primary
       } else if (activeMarker === secondaryMarker && secondaryOffset && secondary) {
-        target = composePose(secondary.pose, secondaryOffset)
+        target = composePose(secondary, secondaryOffset)
       }
 
       if (useSecondary && !secondaryOffset) {
-        updateStatus('双 Marker · 请同时对准两张图完成标定')
+        updateStatus(primaryCalibrationPose
+          ? 'Step 2 of 2. Scan marker2.jpg.'
+          : 'Step 1 of 2. Scan marker.jpg.')
       } else if (activeMarker) {
-        updateStatus(`${useSecondary ? '双' : '单'} Marker · ${activeMarker} 校正中`)
+        updateStatus(`Aligning with ${activeMarker}.jpg`)
       } else {
-        updateStatus(target ? 'World Tracking · 暂无 Marker 入画' : '请对准 marker.jpg')
+        updateStatus(target ? 'World tracking active. No marker in view.' : 'Scan marker.jpg.')
       }
     }
 
@@ -86,14 +82,19 @@ ecs.registerComponent({
            !(useSecondary && name === secondaryMarker))) {
         return
       }
-      observations.set(name, {
-        pose: {
-          position: ecs.math.vec3.xyz(position.x, position.y, position.z),
-          rotation: ecs.math.quat.xyzw(rotation.x, rotation.y, rotation.z, rotation.w).normalize(),
-          scale,
-        },
-        time: performance.now(),
-      })
+      const pose = {
+        position: ecs.math.vec3.xyz(position.x, position.y, position.z),
+        rotation: ecs.math.quat.xyzw(rotation.x, rotation.y, rotation.z, rotation.w).normalize(),
+        scale,
+      }
+      observations.set(name, pose)
+
+      // Both scans use the same SLAM coordinates, even when the first marker has left the frame.
+      if (name === schemaAttribute.get(eid).imageTargetName) {
+        primaryCalibrationPose = pose
+      } else if (primaryCalibrationPose && !secondaryOffset) {
+        secondaryOffset = relativePose(pose, primaryCalibrationPose)
+      }
       selectAnchor()
     }
 
@@ -101,7 +102,7 @@ ecs.registerComponent({
       .initial()
       .onEnter(() => {
         ecs.Hidden.set(world, eid)
-        updateStatus('正在初始化 World Tracking…')
+        updateStatus('Starting world tracking…')
       })
       .onTick(() => {
         if (!trackingNormal || !target) {
@@ -132,8 +133,9 @@ ecs.registerComponent({
           selectAnchor()
         } else {
           observations.clear()
+          primaryCalibrationPose = undefined
           activeMarker = undefined
-          updateStatus('World Tracking · 正在重新定位')
+          updateStatus('Recovering world tracking…')
         }
       })
       .listen(world.events.globalId, ecs.events.REALITY_IMAGE_FOUND, observeMarker)
