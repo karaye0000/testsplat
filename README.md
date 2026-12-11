@@ -1,12 +1,12 @@
 # Marker Splat
 
-在 8th Wall Desktop 打开本文件夹，默认场景是 **Marker Splat**。World Tracking 就绪后，手机后置相机用 `marker.jpg` 校正模型的位置。Marker 离开画面时，模型保留最近一次校正的位置，重新扫到 Marker 时会继续校正。模型保留场景里配置的位置偏移、旋转和缩放 `1`。
+在 8th Wall Desktop 打开本文件夹，默认场景是 **Marker Splat**。World Tracking 就绪后，手机后置相机用 `marker.jpg` 校正模型的位置。Marker 离开画面时，模型保留最近一次校正的位置，重新扫到 Marker 时会继续校正。模型保留场景里配置的位置偏移、旋转和缩放 `1.5`。
 
 1. 在电脑的 8th Wall Desktop 打开 **Preview**，再点左下角 **Connect Device**。
 2. 在终端执行面板给出的 `ngrok http <端口>`。把 ngrok 输出的 HTTPS 地址填进 **Proxy URL**，然后用手机扫二维码。[8th Wall 手机测试文档](https://8thwall.org/docs/getting-started/testing)
 3. 用 Safari（iPhone）或 Chrome（Android）打开链接并允许相机访问。把 [marker.jpg](./image-targets/marker_original.jpg) 打印出来或在电脑屏幕上完整显示，再用手机对准图片。看到模型后，慢慢移开手机，让 Marker 完全离开画面，检查模型是否仍留在原处。
 
-两个模式都加载 `point_cloud_last_15_clean.spz`（约 4 MB、24.4 万点）。
+两个模式都加载 `point_cloud_last_15_clean2.spz`（约 4.0 MB、242,258 点）。
 
 - **单 Marker**：在预览链接后加 `?markers=single`，只用 `marker.jpg`。
 - **双 Marker**：直接使用预览链接。把 `marker.jpg` 和 [marker2.jpg](./image-targets/marker2_original.jpg) 固定在现场，按英文提示先扫描 `marker.jpg`，再保持相机会话开启，走到第二张图并扫描 `marker2.jpg`。两张图可以分开摆放。标定后观察出现 `Aligning with marker2.jpg` 时模型是否仍对齐桌角。移动图卡后请刷新并重新标定。

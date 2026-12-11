@@ -104,20 +104,20 @@
       "parentId": "c9219b36-c49a-4357-bebb-bf73cbafbd7b",
       "order": 0,
       "position": [
-        0,
-        3.0616740882231013,
+        -7.215103394717356,
+        0.06167408822309922,
         0
       ],
       "rotation": [
-        0.395409094035558,
-        0.5862180894121065,
-        -0.5862180894121024,
-        -0.39540909403556
+        0.3954090940355582,
+        0.5862180894121066,
+        -0.5862180894121025,
+        -0.39540909403556024
       ],
       "scale": [
-        1,
-        1,
-        1
+        1.5,
+        1.5,
+        1.5
       ],
       "geometry": null,
       "material": null,
@@ -125,7 +125,7 @@
       "splat": {
         "src": {
           "type": "asset",
-          "asset": "assets/splat/point_cloud_last_15_clean.spz"
+          "asset": "assets/splat/point_cloud_last_15_clean2.spz"
         }
       }
     },
