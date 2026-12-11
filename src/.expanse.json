@@ -125,7 +125,7 @@
       "splat": {
         "src": {
           "type": "asset",
-          "asset": "assets/splat/point_cloud_last.spz"
+          "asset": "assets/splat/point_cloud_last_15.spz"
         }
       }
     },

@@ -6,7 +6,12 @@
 2. 在终端执行面板给出的 `ngrok http <端口>`。把 ngrok 输出的 HTTPS 地址填进 **Proxy URL**，然后用手机扫二维码。[8th Wall 手机测试文档](https://8thwall.org/docs/getting-started/testing)
 3. 用 Safari（iPhone）或 Chrome（Android）打开链接并允许相机访问。把 [marker.jpg](./image-targets/marker_original.jpg) 打印出来或在电脑屏幕上完整显示，再用手机对准图片。看到模型后，慢慢移开手机，让 Marker 完全离开画面，检查模型是否仍留在原处。
 
-当前加载新导出的完整版 SPZ（约 60 MB、389 万点）。
+两个模式都加载 `point_cloud_last_15.spz`（约 9.8 MB、58 万点）。
+
+- **单 Marker**：在预览链接后加 `?markers=single`，只用 `marker.jpg`。
+- **双 Marker**：直接使用预览链接。把 `marker.jpg` 和 [marker2.jpg](./image-targets/marker2_original.jpg) 固定在现场，保持两张图同时入画，直到状态栏显示正在使用某个 Marker 校正。然后逐渐移开第一张图，观察第二张图接力时模型是否仍对齐桌角。移动图卡后请刷新并重新标定。
+
+如果链接已有查询参数，用 `&markers=single`。
 
 ## Studio: Image Targets
 

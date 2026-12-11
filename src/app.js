@@ -2,6 +2,9 @@ const onxrloaded = () => {
   XR8.XrController.configure({
     imageTargetData: [
       require('../image-targets/marker.json'),
+      ...(new URLSearchParams(location.search).get('markers') === 'single'
+        ? []
+        : [require('../image-targets/marker2.json')]),
       require('../image-targets/20_Element_Fire.json'),
       require('../image-targets/22_Element_Air.json'),
       require('../image-targets/23_Element_Water.json'),
